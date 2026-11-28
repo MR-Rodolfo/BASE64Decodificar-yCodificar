@@ -69,7 +69,6 @@ Distribuido bajo la licencia [MIT](LICENSE). Puedes usarlo, modificarlo y compar
 ## Créditos
 
 - **MR-Rodolfo**: autor y dueño del proyecto.
-- **Claude** (Anthropic): ayudante de desarrollo, colaboró en el código y la documentación.
 
 ## Contribuir
 
