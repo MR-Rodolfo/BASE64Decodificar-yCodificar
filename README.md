@@ -1,6 +1,7 @@
 <img src="assets/gg.png" alt="DiskSweep" width="160"/>
 
 <h1 align="center">Base64 Codificador y Decodificador</h1>
+<a href="https://github.com/MR-Rodolfo/BASE64Decodificar-yCodificar/releases/tag/base64codifi-descodifi">Releases</a>
 
 <p align="center">
   Ventana de Windows hecha en C++ para codificar y decodificar Base64. Escribes el texto y el resultado aparece solo. Sin terminal y sin librerías externas.
