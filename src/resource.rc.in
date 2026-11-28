@@ -1,0 +1,2 @@
+// Recurso de Windows: el ID 1 es el icono del .exe
+1 ICON "@ICON_PATH@"
