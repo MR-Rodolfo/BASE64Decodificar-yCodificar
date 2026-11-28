@@ -1,23 +1,40 @@
 cmake_minimum_required(VERSION 3.15)
-project(base64tool VERSION 1.0.0 LANGUAGES CXX)
+project(base64tool VERSION 2.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(base64tool src/main.cpp)
+# Version de consola (todas las plataformas)
+add_executable(base64tool-cli src/main.cpp)
 if(MSVC)
-  target_compile_options(base64tool PRIVATE /W4 /utf-8)
+  target_compile_options(base64tool-cli PRIVATE /W4 /utf-8)
 else()
-  target_compile_options(base64tool PRIVATE -Wall -Wextra)
+  target_compile_options(base64tool-cli PRIVATE -Wall -Wextra)
 endif()
 
-# En Windows el icono se genera solo y se incrusta en el .exe
+# Version con ventana grafica (Windows), con icono incrustado
 if(WIN32)
   enable_language(RC)
-  add_executable(make_icon tools/make_icon.cpp)
-  set(ICON_PATH ${CMAKE_BINARY_DIR}/icon.ico)
-  add_custom_command(OUTPUT ${ICON_PATH} COMMAND make_icon ${ICON_PATH} DEPENDS make_icon)
-  configure_file(src/resource.rc.in ${CMAKE_BINARY_DIR}/resource.rc @ONLY)
-  set_source_files_properties(${CMAKE_BINARY_DIR}/resource.rc PROPERTIES OBJECT_DEPENDS ${ICON_PATH})
-  target_sources(base64tool PRIVATE ${CMAKE_BINARY_DIR}/resource.rc ${ICON_PATH})
+
+  set(ICON_PATH ${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.ico)
+  if(EXISTS ${ICON_PATH})
+    set(ICON_LINE "1 ICON \"${ICON_PATH}\"")
+  else()
+    message(WARNING "Falta assets/icon.ico: el .exe saldra sin icono")
+    set(ICON_LINE "")
+  endif()
+
+  # MSVC pide el estilo moderno desde el codigo; MinGW lo toma de este manifiesto
+  if(MINGW)
+    set(MANIFEST_LINE "1 24 \"${CMAKE_CURRENT_SOURCE_DIR}/assets/app.manifest\"")
+  else()
+    set(MANIFEST_LINE "")
+  endif()
+
+  configure_file(src/resource.rc.in ${CMAKE_CURRENT_BINARY_DIR}/resource.rc @ONLY)
+  add_executable(base64tool WIN32 src/gui.cpp ${CMAKE_CURRENT_BINARY_DIR}/resource.rc)
+  target_link_libraries(base64tool PRIVATE user32 gdi32 comdlg32)
+  if(MSVC)
+    target_compile_options(base64tool PRIVATE /W4 /utf-8)
+  endif()
 endif()

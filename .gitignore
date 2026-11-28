@@ -3,6 +3,5 @@ out/
 *.exe
 *.o
 *.obj
-icon.ico
 .vs/
 .vscode/
