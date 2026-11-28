@@ -1,5 +1,3 @@
-<div align="center">
-
 <img src="assets/gg.png" alt="DiskSweep" width="160"/>
 
 <h1 align="center">Base64 Codificador y Decodificador</h1>
